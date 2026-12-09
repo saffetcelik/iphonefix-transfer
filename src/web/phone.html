@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IphoneFix">
+<link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/icon.svg">
+<title>IphoneFix Transfer</title>
+<style>
+ :root{color-scheme:light dark;--a:#2563eb;--a2:#7c3aed;--ok:#16a34a;--err:#dc2626;--line:#8883;--muted:#8a8f98}
+ *{box-sizing:border-box}
+ body{font-family:-apple-system,system-ui,sans-serif;margin:0 auto;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-width:640px}
+ header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+ header img{width:44px;height:44px}
+ h1{font-size:20px;margin:0}
+ .conn{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+ .conn i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+ .conn.lost{color:var(--err)}.conn.lost i{background:var(--err)}
+ label.btn{display:block;text-align:center;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;padding:20px;border-radius:16px;font-size:18px;font-weight:650;box-shadow:0 8px 24px #2563eb44}
+ label.btn:active{filter:brightness(.92)}
+ input{display:none}
+ .hint{font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0}
+ #sum{margin:22px 0 8px;font-size:15px;font-weight:650}
+ .f{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+ .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .bar{width:90px;height:6px;background:#8884;border-radius:3px;overflow:hidden}
+ .bar i{display:block;height:100%;width:0;background:var(--a)}
+ .ok .bar i{background:var(--ok)}.err .bar i{background:var(--err)}
+ .st{min-width:46px;text-align:end;color:var(--muted)}
+</style></head><body>
+<header><img src="/icon.svg" alt=""><div><h1 data-t="p_title">Send to computer</h1>
+<div class="conn" id="conn"><i></i><span id="connText"></span></div></div></header>
+<label class="btn" for="f" data-t="p_pick">Choose photos / videos</label>
+<input id="f" type="file" multiple accept="image/*,video/*">
+<p class="hint" id="hint" data-t="p_tip"></p>
+<div id="sum"></div><div id="list"></div>
+<script>
+const T=new URLSearchParams(location.search).get('t')||'';
+const RTL=['ar','fa','he','ur'];
+let L={},EN={};
+const t=(k,...a)=>(L[k]||EN[k]||k).replace(/\{(\d)\}/g,(_,i)=>a[i]??'');
+function pick(all){const have=Object.keys(all);
+ for(const raw of navigator.languages||[navigator.language||'en']){const l=raw.toLowerCase();
+  if(l.startsWith('zh'))return /tw|hk|mo|hant/.test(l)?'zh-tw':'zh';
+  const b=l.split('-')[0];if(have.includes(b))return b}
+ return 'en'}
+const fin=document.getElementById('f'),list=document.getElementById('list'),sum=document.getElementById('sum');
+let total=0,done=0,fail=0,alive=true,busy=0;
+function upd(){sum.textContent=total?t('p_done',done,total)+(fail?' · '+t('p_errors',fail):''):'';
+ document.getElementById('hint').textContent=busy?t('p_hint'):t('p_tip')}
+function conn(){const c=document.getElementById('conn');c.classList.toggle('lost',!alive);
+ document.getElementById('connText').textContent=alive?t('p_connected'):t('p_lost')}
+fetch('/i18n.json').then(r=>r.json()).then(all=>{const c=pick(all);EN=all.en;L=all[c]||EN;
+ document.documentElement.lang=c;document.documentElement.dir=RTL.includes(c)?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));upd();conn()});
+async function hb(){try{alive=(await fetch('/hb?t='+encodeURIComponent(T),{cache:'no-store'})).ok}catch(e){alive=false}conn()}
+hb();setInterval(hb,4000);
+fin.onchange=()=>{const files=[...fin.files];fin.value='';total+=files.length;
+ const q=files.map(f=>{const r=document.createElement('div');r.className='f';
+  r.innerHTML='<span class="n"></span><span class="bar"><i></i></span><span class="st"></span>';
+  r.querySelector('.n').textContent=f.name;r.querySelector('.st').textContent=t('p_queue');list.prepend(r);return [f,r]});
+ const run=async()=>{busy++;upd();while(q.length){const [f,r]=q.shift();await up(f,r)}busy--;upd()};
+ run();run();};
+function up(f,r){return new Promise(res=>{const x=new XMLHttpRequest(),b=r.querySelector('i'),s=r.querySelector('.st');
+ x.open('POST','/upload?t='+encodeURIComponent(T));
+ x.setRequestHeader('X-Filename',encodeURIComponent(f.name));
+ x.setRequestHeader('X-Modified',String(f.lastModified||''));
+ x.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);b.style.width=p+'%';s.textContent=p+'%'}};
+ const end=(ok,txt)=>{r.classList.add(ok?'ok':'err');b.style.width='100%';s.textContent=txt;done++;if(!ok)fail++;upd();res()};
+ x.onload=()=>{let m='';try{m=JSON.parse(x.responseText).durum}catch(e){}
+  x.status==200?end(true,m=='atlandi'?t('p_exists'):'✓'):end(false,t('p_error'))};
+ x.onerror=()=>end(false,t('p_error'));
+ x.send(f)})}
+</script></body></html>
