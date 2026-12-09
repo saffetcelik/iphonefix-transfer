@@ -83,5 +83,6 @@
   "p_tip": "提示：使用「分享」→「加入主畫面」，下次即可一鍵開啟。",
   "i_installing": "正在安裝…",
   "i_shortcuts": "正在建立捷徑…",
-  "i_starting": "正在啟動…"
+  "i_starting": "正在啟動…",
+  "show_in_folder": "在資料夾中顯示"
 }

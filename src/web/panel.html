@@ -87,8 +87,7 @@ main{flex:1;min-width:0;overflow:auto;padding:18px 22px;display:flex;flex-direct
 .row .nm>div:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .meta{color:var(--muted);font-size:12.5px;text-align:end;white-space:nowrap}
 .row.skip .nm{color:var(--muted)}
-.row .act{visibility:hidden}
-.row:hover .act{visibility:visible}
+.row .act{white-space:nowrap}
 .done{color:var(--ok);font-size:12.5px;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .done i{width:8px;height:8px;background:currentColor}
 .pb{height:4px;background:var(--line);margin-top:6px}
@@ -322,10 +321,13 @@ function render(){
     for(const d of s.dosyalar){
       const r=document.createElement('div');r.className='row'+(d.atlandi?' skip':'')+(!firstList&&!seen.has(d.i)?' new':'');
       seen.add(d.i);
-      r.innerHTML='<div class="tag"></div><div class="nm"><div></div></div><button class="link act"></button><div class="meta"></div>';
+      r.innerHTML='<div class="tag"></div><div class="nm"><div></div><div class="path"></div></div><button class="link act"></button><button class="link act"></button><div class="meta"></div>';
       r.children[0].textContent=ext(d.ad);r.querySelector('.nm div').textContent=d.ad;r.querySelector('.nm div').title=d.ad;
-      const b=r.querySelector('.act');b.textContent=t('open_file');b.onclick=()=>post('/api/open-file',{i:d.i});
-      r.children[3].append(d.atlandi?t('already'):mb(d.boyut),document.createElement('br'),d.saat);
+      r.querySelector('.path').textContent=d.klasor;r.querySelector('.path').title=d.klasor;
+      const [g,b]=r.querySelectorAll('.act');
+      g.textContent=t('show_in_folder');g.onclick=()=>post('/api/open-file',{i:d.i,goster:1});
+      b.textContent=t('open_file');b.onclick=()=>post('/api/open-file',{i:d.i});
+      r.children[4].append(d.atlandi?t('already'):mb(d.boyut),document.createElement('br'),d.saat);
       f.append(r);
     }
     firstList=false;

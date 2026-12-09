@@ -83,5 +83,6 @@
   "p_tip": "Tip: use Share → Add to Home Screen for one-tap access next time.",
   "i_installing": "Installing…",
   "i_shortcuts": "Creating shortcuts…",
-  "i_starting": "Starting…"
+  "i_starting": "Starting…",
+  "show_in_folder": "Show in folder"
 }

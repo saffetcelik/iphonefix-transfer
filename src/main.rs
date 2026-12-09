@@ -475,7 +475,10 @@ fn state_json(app: &App) -> serde_json::Value {
         .enumerate()
         .rev()
         .take(300)
-        .map(|(i, e)| json!({ "i": i, "ad": e.name, "boyut": e.size, "saat": e.time, "atlandi": e.skipped }))
+        .map(|(i, e)| {
+            let dir = e.path.parent().map(|p| p.display().to_string()).unwrap_or_default();
+            json!({ "i": i, "ad": e.name, "klasor": dir, "boyut": e.size, "saat": e.time, "atlandi": e.skipped })
+        })
         .collect();
     let running: Vec<_> = st
         .running

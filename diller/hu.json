@@ -83,5 +83,6 @@
   "p_tip": "Tipp: a Megosztás → Hozzáadás a főképernyőhöz funkcióval legközelebb egy koppintással megnyithatja.",
   "i_installing": "Telepítés…",
   "i_shortcuts": "Parancsikonok létrehozása…",
-  "i_starting": "Indítás…"
+  "i_starting": "Indítás…",
+  "show_in_folder": "Megjelenítés mappában"
 }

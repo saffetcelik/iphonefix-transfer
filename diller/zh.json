@@ -83,5 +83,6 @@
   "p_tip": "提示：使用“共享”→“添加到主屏幕”，下次一键打开。",
   "i_installing": "正在安装…",
   "i_shortcuts": "正在创建快捷方式…",
-  "i_starting": "正在启动…"
+  "i_starting": "正在启动…",
+  "show_in_folder": "在文件夹中显示"
 }
