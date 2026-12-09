@@ -467,8 +467,9 @@ fn poll(app: &App) {
 fn state_json(app: &App) -> serde_json::Value {
     poll(app);
     let st = app.state.lock().unwrap();
-    let saved = st.files.iter().filter(|e| !e.skipped);
-    let (count, total) = saved.fold((0u64, 0u64), |(n, t), e| (n + 1, t + e.size));
+    // Sayaçlar bu oturumda tamamlanan her aktarımı sayar; bilgisayarda zaten bulunduğu için
+    // yeniden yazılmayan dosyalar da dahildir (listede "zaten vardı" olarak görünürler).
+    let (count, total) = st.files.iter().fold((0u64, 0u64), |(n, t), e| (n + 1, t + e.size));
     let files: Vec<_> = st
         .files
         .iter()
