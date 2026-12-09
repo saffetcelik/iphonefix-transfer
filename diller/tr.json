@@ -87,5 +87,11 @@
   "show_in_folder": "Klasörde göster",
   "p_retry": "Başarısız olanları yeniden dene",
   "p_swipe": "İpucu: fotoğraf seçicide parmağınızı fotoğrafların üzerinde kaydırarak çok sayıda öğeyi birden seçebilirsiniz.",
-  "p_alldone": "Tüm dosyalar aktarıldı"
+  "p_alldone": "Tüm dosyalar aktarıldı",
+  "p_photos": "Fotoğraflar",
+  "p_videos": "Videolar",
+  "p_files": "Dosyalar",
+  "p_preparing": "iPhone seçtiklerinizi hazırlıyor. Çok sayıda öğede bu birkaç dakika sürebilir.",
+  "p_batch": "Yüzlerce öğeyi tek seferde seçmek iPhone'da başarısız olabilir. Yaklaşık 100'er seçin; aktarım sürerken yenilerini ekleyebilirsiniz.",
+  "p_none": "Seçiciden hiçbir öğe gelmedi. Daha az öğeyle tekrar deneyin."
 }

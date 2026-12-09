@@ -87,5 +87,11 @@
   "show_in_folder": "Tunjukkan dalam folder",
   "p_retry": "Cuba semula yang gagal",
   "p_swipe": "Petua: dalam pemilih foto, luncurkan jari anda merentasi foto untuk memilih banyak sekali gus.",
-  "p_alldone": "Semua fail telah dipindahkan"
+  "p_alldone": "Semua fail telah dipindahkan",
+  "p_photos": "Foto",
+  "p_videos": "Video",
+  "p_files": "Fail",
+  "p_preparing": "iPhone sedang menyediakan pilihan anda. Dengan banyak item, ini boleh mengambil beberapa minit.",
+  "p_batch": "Memilih ratusan item sekali gus boleh gagal pada iPhone. Pilih kira-kira 100 setiap kali; anda boleh menambah lagi semasa pemindahan berjalan.",
+  "p_none": "Tiada item diterima daripada pemilih. Cuba lagi dengan item yang lebih sedikit."
 }

@@ -87,5 +87,11 @@
   "show_in_folder": "Pokaż w folderze",
   "p_retry": "Ponów nieudane",
   "p_swipe": "Wskazówka: w oknie wyboru zdjęć przesuń palcem po zdjęciach, aby zaznaczyć wiele naraz.",
-  "p_alldone": "Wszystkie pliki przesłane"
+  "p_alldone": "Wszystkie pliki przesłane",
+  "p_photos": "Zdjęcia",
+  "p_videos": "Wideo",
+  "p_files": "Pliki",
+  "p_preparing": "iPhone przygotowuje wybrane elementy. Przy dużej liczbie może to potrwać kilka minut.",
+  "p_batch": "Zaznaczenie setek elementów naraz może się nie udać na iPhonie. Wybieraj po około 100; w trakcie przesyłania możesz dodawać kolejne.",
+  "p_none": "Nie otrzymano żadnych elementów z okna wyboru. Spróbuj ponownie z mniejszą liczbą elementów."
 }

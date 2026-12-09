@@ -87,5 +87,11 @@
   "show_in_folder": "Afficher dans le dossier",
   "p_retry": "Réessayer les échecs",
   "p_swipe": "Astuce : dans le sélecteur de photos, faites glisser votre doigt sur les photos pour en sélectionner plusieurs d’un coup.",
-  "p_alldone": "Tous les fichiers ont été transférés"
+  "p_alldone": "Tous les fichiers ont été transférés",
+  "p_photos": "Photos",
+  "p_videos": "Vidéos",
+  "p_files": "Fichiers",
+  "p_preparing": "L’iPhone prépare votre sélection. Avec beaucoup d’éléments, cela peut prendre quelques minutes.",
+  "p_batch": "Sélectionner des centaines d’éléments à la fois peut échouer sur iPhone. Sélectionnez-en environ 100 à la fois ; vous pouvez en ajouter pendant le transfert.",
+  "p_none": "Aucun élément n’a été reçu du sélecteur. Réessayez avec moins d’éléments."
 }

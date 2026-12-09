@@ -87,5 +87,11 @@
   "show_in_folder": "Visa i mapp",
   "p_retry": "Försök igen med misslyckade",
   "p_swipe": "Tips: dra fingret över bilderna i bildväljaren för att markera många på en gång.",
-  "p_alldone": "Alla filer har överförts"
+  "p_alldone": "Alla filer har överförts",
+  "p_photos": "Bilder",
+  "p_videos": "Videor",
+  "p_files": "Filer",
+  "p_preparing": "iPhone förbereder ditt urval. Med många objekt kan det ta några minuter.",
+  "p_batch": "Att markera hundratals objekt på en gång kan misslyckas på iPhone. Markera ungefär 100 åt gången; du kan lägga till fler medan överföringen pågår.",
+  "p_none": "Inga objekt togs emot från väljaren. Försök igen med färre objekt."
 }

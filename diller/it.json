@@ -87,5 +87,11 @@
   "show_in_folder": "Mostra nella cartella",
   "p_retry": "Riprova i file non riusciti",
   "p_swipe": "Suggerimento: nel selettore foto, fai scorrere il dito sulle foto per selezionarne molte insieme.",
-  "p_alldone": "Tutti i file trasferiti"
+  "p_alldone": "Tutti i file trasferiti",
+  "p_photos": "Foto",
+  "p_videos": "Video",
+  "p_files": "File",
+  "p_preparing": "L’iPhone sta preparando la selezione. Con molti elementi possono servire alcuni minuti.",
+  "p_batch": "Selezionare centinaia di elementi insieme può non riuscire su iPhone. Selezionane circa 100 alla volta; puoi aggiungerne altri durante il trasferimento.",
+  "p_none": "Nessun elemento ricevuto dal selettore. Riprova con meno elementi."
 }

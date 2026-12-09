@@ -87,5 +87,11 @@
   "show_in_folder": "In map weergeven",
   "p_retry": "Mislukte opnieuw proberen",
   "p_swipe": "Tip: veeg in de fotokiezer met je vinger over de foto's om er veel tegelijk te selecteren.",
-  "p_alldone": "Alle bestanden overgezet"
+  "p_alldone": "Alle bestanden overgezet",
+  "p_photos": "Foto's",
+  "p_videos": "Video's",
+  "p_files": "Bestanden",
+  "p_preparing": "De iPhone bereidt je selectie voor. Bij veel onderdelen kan dit enkele minuten duren.",
+  "p_batch": "Honderden onderdelen tegelijk selecteren kan op de iPhone mislukken. Selecteer er ongeveer 100 per keer; je kunt er meer toevoegen terwijl de overdracht loopt.",
+  "p_none": "Er zijn geen onderdelen ontvangen van de kiezer. Probeer het opnieuw met minder onderdelen."
 }

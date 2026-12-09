@@ -87,5 +87,11 @@
   "show_in_folder": "Zobrazit ve složce",
   "p_retry": "Zkusit neúspěšné znovu",
   "p_swipe": "Tip: ve výběru fotek přejeďte prstem přes fotky a vyberete jich mnoho najednou.",
-  "p_alldone": "Všechny soubory přeneseny"
+  "p_alldone": "Všechny soubory přeneseny",
+  "p_photos": "Fotky",
+  "p_videos": "Videa",
+  "p_files": "Soubory",
+  "p_preparing": "iPhone připravuje váš výběr. U mnoha položek to může trvat několik minut.",
+  "p_batch": "Výběr stovek položek najednou může na iPhonu selhat. Vybírejte přibližně po 100; během přenosu můžete přidávat další.",
+  "p_none": "Z výběru nebyly přijaty žádné položky. Zkuste to znovu s menším počtem položek."
 }

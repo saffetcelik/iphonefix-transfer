@@ -20,7 +20,12 @@
  .conn.lost{color:var(--err)}.conn.lost i{background:var(--err)}
  label.btn,button{display:block;width:100%;text-align:center;border:0;font:inherit;background:var(--a);color:#fff;padding:18px;border-radius:6px;font-size:17px;font-weight:600}
  label.btn:active,button:active{filter:brightness(.92)}
- button.sec{background:var(--field);color:inherit;padding:13px;font-size:15px;margin-top:10px}
+ button.sec,label.sec{background:var(--field);color:inherit;padding:13px;font-size:15px;margin-top:10px}
+ .picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .msg{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-inline-start:3px solid var(--a);border-radius:4px;font-size:14px;display:flex;gap:10px;align-items:center}
+ .msg.warn{border-inline-start-color:var(--err)}
+ .spin{width:16px;height:16px;flex:none;border:2px solid var(--line);border-top-color:var(--a);border-radius:50%;animation:sp 1s linear infinite}
+ @keyframes sp{to{transform:rotate(360deg)}}
  input{display:none}
  .hint{font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0}
  #total{margin-top:22px;padding:14px;border:1px solid var(--line);border-radius:6px}
@@ -39,9 +44,20 @@
 </style></head><body>
 <header><img src="/icon.svg" alt=""><div><h1 data-t="p_title">Send to computer</h1>
 <div class="conn" id="conn"><i></i><span id="connText"></span></div></div></header>
-<label class="btn" for="f" data-t="p_pick">Choose photos / videos</label>
-<input id="f" type="file" multiple accept="image/*,video/*">
+<!-- Ayrı düğmeler: iPhone seçicisi yalnızca fotoğrafları ya da yalnızca videoları gösterir.
+     "Dosyalar" seçiciyi süzmez; Dosyalar uygulamasındaki klasörlerde "Tümünü Seç" vardır. -->
+<div class="picks">
+  <label class="btn" for="fp" data-t="p_photos">Photos</label>
+  <label class="btn" for="fv" data-t="p_videos">Videos</label>
+</div>
+<label class="btn sec" for="ff" data-t="p_files">Files</label>
+<input id="fp" type="file" multiple accept="image/*">
+<input id="fv" type="file" multiple accept="video/*">
+<input id="ff" type="file" multiple>
+<div class="msg" id="prep" hidden><i class="spin"></i><span data-t="p_preparing"></span></div>
+<div class="msg warn" id="none" hidden data-t="p_none"></div>
 <p class="hint" id="hint"></p>
+<p class="hint" data-t="p_batch"></p>
 <div id="total" hidden>
   <b id="sum"></b>
   <div class="sub"><span id="bytes"></span><span id="speed"></span></div>
@@ -159,8 +175,19 @@ async function work(){
   upd();
 }
 function pump(){while(active<PARALLEL&&queue.length>active)work();upd()}
-$('f').onchange=()=>{const files=[...$('f').files];$('f').value='';
-  for(const file of files){queue.push({file,tries:0,row:null});bytesTotal+=file.size}
-  total+=files.length;pump()};
+// Seçici kapandıktan sonra iPhone seçilenleri hazırlar (kopyalar, videoları dönüştürür); bu sırada
+// sayfaya hiçbir şey gelmez. O bekleme görünür kılınır; hiç öğe gelmezse de söylenir.
+let picking=null,prepTimer=0;
+const prep=on=>{$('prep').hidden=!on;clearTimeout(prepTimer);if(on)prepTimer=setTimeout(()=>prep(false),600000)};
+for(const id of ['fp','fv','ff']){const inp=$(id);
+  inp.addEventListener('click',()=>{picking=inp;$('none').hidden=true});
+  inp.addEventListener('cancel',()=>{picking=null;prep(false)});
+  inp.addEventListener('change',()=>{const files=[...inp.files];inp.value='';picking=null;prep(false);
+    if(!files.length){$('none').hidden=false;return}
+    for(const file of files){queue.push({file,tries:0,row:null});bytesTotal+=file.size}
+    total+=files.length;pump()})}
+// Seçici kapanıp sayfa yeniden öne gelince, seçim henüz ulaşmadıysa "hazırlanıyor" gösterilir.
+addEventListener('focus',()=>{if(picking)prep(true)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&picking)prep(true)});
 $('retry').onclick=()=>{for(const it of failed.splice(0)){if(it.row){it.row.remove();it.row=null}queue.push(it)}pump()};
 </script></body></html>

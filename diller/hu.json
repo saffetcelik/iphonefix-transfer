@@ -87,5 +87,11 @@
   "show_in_folder": "Megjelenítés mappában",
   "p_retry": "Sikertelenek újrapróbálása",
   "p_swipe": "Tipp: a fotóválasztóban húzza végig az ujját a fotókon, hogy egyszerre sokat jelöljön ki.",
-  "p_alldone": "Minden fájl átküldve"
+  "p_alldone": "Minden fájl átküldve",
+  "p_photos": "Fotók",
+  "p_videos": "Videók",
+  "p_files": "Fájlok",
+  "p_preparing": "Az iPhone előkészíti a kijelölt elemeket. Sok elem esetén ez néhány percig is eltarthat.",
+  "p_batch": "Több száz elem egyszerre történő kijelölése az iPhone-on meghiúsulhat. Egyszerre körülbelül 100-at jelöljön ki; az átvitel közben továbbiakat is hozzáadhat.",
+  "p_none": "A választóból nem érkezett elem. Próbálja újra kevesebb elemmel."
 }

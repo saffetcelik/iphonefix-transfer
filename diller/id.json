@@ -87,5 +87,11 @@
   "show_in_folder": "Tampilkan di folder",
   "p_retry": "Coba lagi yang gagal",
   "p_swipe": "Tips: di pemilih foto, geser jari Anda di atas foto untuk memilih banyak sekaligus.",
-  "p_alldone": "Semua file telah ditransfer"
+  "p_alldone": "Semua file telah ditransfer",
+  "p_photos": "Foto",
+  "p_videos": "Video",
+  "p_files": "File",
+  "p_preparing": "iPhone sedang menyiapkan pilihan Anda. Jika itemnya banyak, ini bisa memakan beberapa menit.",
+  "p_batch": "Memilih ratusan item sekaligus bisa gagal di iPhone. Pilih sekitar 100 setiap kali; Anda bisa menambah lagi selama transfer berjalan.",
+  "p_none": "Tidak ada item yang diterima dari pemilih. Coba lagi dengan item yang lebih sedikit."
 }

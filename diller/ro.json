@@ -87,5 +87,11 @@
   "show_in_folder": "Afișează în dosar",
   "p_retry": "Reîncearcă fișierele eșuate",
   "p_swipe": "Sfat: în selectorul de fotografii, glisează degetul peste fotografii pentru a selecta mai multe deodată.",
-  "p_alldone": "Toate fișierele au fost transferate"
+  "p_alldone": "Toate fișierele au fost transferate",
+  "p_photos": "Fotografii",
+  "p_videos": "Videoclipuri",
+  "p_files": "Fișiere",
+  "p_preparing": "iPhone pregătește selecția ta. Cu multe elemente poate dura câteva minute.",
+  "p_batch": "Selectarea a sute de elemente deodată poate eșua pe iPhone. Selectează cam 100 o dată; poți adăuga altele în timpul transferului.",
+  "p_none": "Nu s-a primit niciun element din selector. Încearcă din nou cu mai puține elemente."
 }

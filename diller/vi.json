@@ -87,5 +87,11 @@
   "show_in_folder": "Hiện trong thư mục",
   "p_retry": "Thử lại các tệp lỗi",
   "p_swipe": "Mẹo: trong trình chọn ảnh, hãy vuốt ngón tay qua các ảnh để chọn nhiều ảnh cùng lúc.",
-  "p_alldone": "Đã chuyển tất cả tệp"
+  "p_alldone": "Đã chuyển tất cả tệp",
+  "p_photos": "Ảnh",
+  "p_videos": "Video",
+  "p_files": "Tệp",
+  "p_preparing": "iPhone đang chuẩn bị các mục bạn chọn. Với nhiều mục, việc này có thể mất vài phút.",
+  "p_batch": "Chọn hàng trăm mục cùng lúc có thể thất bại trên iPhone. Hãy chọn khoảng 100 mục mỗi lần; bạn có thể thêm tiếp trong khi đang chuyển.",
+  "p_none": "Không nhận được mục nào từ trình chọn. Hãy thử lại với ít mục hơn."
 }

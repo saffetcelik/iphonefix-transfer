@@ -87,5 +87,11 @@
   "show_in_folder": "Show in folder",
   "p_retry": "Retry failed files",
   "p_swipe": "Tip: in the photo picker, slide your finger across the photos to select many at once.",
-  "p_alldone": "All files transferred"
+  "p_alldone": "All files transferred",
+  "p_photos": "Photos",
+  "p_videos": "Videos",
+  "p_files": "Files",
+  "p_preparing": "iPhone is preparing your selection. With many items this can take a few minutes.",
+  "p_batch": "Selecting hundreds of items at once can fail on iPhone. Select about 100 at a time; you can add more while the transfer runs.",
+  "p_none": "No items were received from the picker. Try again with fewer items."
 }

@@ -87,5 +87,11 @@
   "show_in_folder": "Im Ordner anzeigen",
   "p_retry": "Fehlgeschlagene wiederholen",
   "p_swipe": "Tipp: Streichen Sie in der Fotoauswahl mit dem Finger über die Fotos, um viele auf einmal auszuwählen.",
-  "p_alldone": "Alle Dateien übertragen"
+  "p_alldone": "Alle Dateien übertragen",
+  "p_photos": "Fotos",
+  "p_videos": "Videos",
+  "p_files": "Dateien",
+  "p_preparing": "Das iPhone bereitet Ihre Auswahl vor. Bei vielen Objekten kann das einige Minuten dauern.",
+  "p_batch": "Hunderte Objekte auf einmal auszuwählen kann auf dem iPhone fehlschlagen. Wählen Sie jeweils etwa 100 aus; während der Übertragung können Sie weitere hinzufügen.",
+  "p_none": "Aus der Auswahl wurden keine Objekte übergeben. Versuchen Sie es mit weniger Objekten erneut."
 }
