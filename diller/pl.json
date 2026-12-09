@@ -80,5 +80,8 @@
   "p_exists": "istnieje",
   "p_error": "błąd",
   "p_hint": "Nie zamykaj tej strony do końca przesyłania.",
-  "p_tip": "Wskazówka: użyj Udostępnij → Dodaj do ekranu początkowego, aby następnym razem otworzyć jednym stuknięciem."
+  "p_tip": "Wskazówka: użyj Udostępnij → Dodaj do ekranu początkowego, aby następnym razem otworzyć jednym stuknięciem.",
+  "i_installing": "Instalowanie…",
+  "i_shortcuts": "Tworzenie skrótów…",
+  "i_starting": "Uruchamianie…"
 }

@@ -80,5 +80,8 @@
   "p_exists": "existe",
   "p_error": "error",
   "p_hint": "Mantén esta página abierta hasta que termine la transferencia.",
-  "p_tip": "Consejo: usa Compartir → Agregar a pantalla de inicio para abrirla con un toque la próxima vez."
+  "p_tip": "Consejo: usa Compartir → Agregar a pantalla de inicio para abrirla con un toque la próxima vez.",
+  "i_installing": "Instalando…",
+  "i_shortcuts": "Creando accesos directos…",
+  "i_starting": "Iniciando…"
 }

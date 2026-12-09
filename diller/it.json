@@ -80,5 +80,8 @@
   "p_exists": "presente",
   "p_error": "errore",
   "p_hint": "Tieni aperta questa pagina finché il trasferimento non è terminato.",
-  "p_tip": "Suggerimento: usa Condividi → Aggiungi alla schermata Home per aprirlo con un tocco la prossima volta."
+  "p_tip": "Suggerimento: usa Condividi → Aggiungi alla schermata Home per aprirlo con un tocco la prossima volta.",
+  "i_installing": "Installazione…",
+  "i_shortcuts": "Creazione dei collegamenti…",
+  "i_starting": "Avvio…"
 }

@@ -77,3 +77,13 @@ pub fn all_json() -> &'static str {
         format!("{{{}}}", parts.join(","))
     })
 }
+
+/// Sistem dilinde tek bir metin (kurulum penceresi için); yoksa İngilizcesi.
+pub fn text(key: &str) -> String {
+    let find = |code: &str| -> Option<String> {
+        let (_, raw) = LANGS.iter().find(|(c, _)| *c == code)?;
+        let v: serde_json::Value = serde_json::from_str(raw.trim_start_matches('\u{feff}')).ok()?;
+        Some(v.get(key)?.as_str()?.to_string())
+    };
+    find(system_code()).or_else(|| find("en")).unwrap_or_default()
+}

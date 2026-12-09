@@ -62,22 +62,47 @@ pub fn self_install(args: &[String]) -> bool {
     if same_path(&me, &target) || std::fs::create_dir_all(&dir).is_err() {
         return false;
     }
-    let order = update::compare(&installed_version(&dir), update::VERSION);
+    let args = args.to_vec();
+    let steps = move |p: Option<&crate::setup::Progress>| install_steps(&me, &dir, &target, &args, p);
+    // Test / sessiz kullanim: pencere acilmaz.
+    if std::env::var_os("IPHONEFIX_PANELSIZ").is_some() {
+        return steps(None);
+    }
+    let shown = installed_exe().map(|t| t.display().to_string()).unwrap_or_default();
+    crate::setup::run(&shown, move |p| steps(Some(p)))
+}
+
+fn install_steps(me: &Path, dir: &Path, target: &Path, args: &[String], p: Option<&crate::setup::Progress>) -> bool {
+    use std::time::{Duration, Instant};
+    let report = |pct: u32, key: &str| {
+        if let Some(p) = p {
+            p.set(pct, &lang::text(key));
+        }
+    };
+    // Adimlar cok hizli bitse de pencere okunabilecek kadar gorunur.
+    let pace = |since: Instant, ms: u64| {
+        if p.is_some() {
+            std::thread::sleep(Duration::from_millis(ms).saturating_sub(since.elapsed()));
+        }
+    };
+    let t = Instant::now();
+    report(35, "i_installing");
+    let order = update::compare(&installed_version(dir), update::VERSION);
     let newer = order == std::cmp::Ordering::Less;
-    if !target.exists() || newer || (order == std::cmp::Ordering::Equal && !same_content(&me, &target)) {
+    if !target.exists() || newer || (order == std::cmp::Ordering::Equal && !same_content(me, target)) {
         // Calisan kopya degistirilmek uzere olan kurulu kopya olabilir.
         crate::quit_existing();
         let tmp = dir.join(format!("{}.new", update::ASSET_EXE));
-        if std::fs::copy(&me, &tmp).is_err() {
+        if std::fs::copy(me, &tmp).is_err() {
             return false;
         }
-        if update::replace_file(&tmp, &target).is_err() {
+        if update::replace_file(&tmp, target).is_err() {
             let _ = std::fs::remove_file(&tmp);
             return false; // buradan calis
         }
-        let _ = std::fs::write(version_file(&dir), update::VERSION);
+        let _ = std::fs::write(version_file(dir), update::VERSION);
     }
-    // Tasinabilir kullanilan eski kopyanin ayarlari ve yedekleri kaybolmasin.
+    // Tasinabilir kullanilan eski kopyanin ayarlari kaybolmasin.
     if let Some(old) = me.parent() {
         for f in DATA_FILES {
             if old.join(f).is_file() && !dir.join(f).exists() {
@@ -85,8 +110,25 @@ pub fn self_install(args: &[String]) -> bool {
             }
         }
     }
+    pace(t, 700);
+    let t = Instant::now();
+    report(65, "i_shortcuts");
     create_shortcuts();
-    std::process::Command::new(&target).args(&args[1..]).spawn().is_ok()
+    pace(t, 500);
+    report(90, "i_starting");
+    if std::process::Command::new(target).args(&args[1..]).spawn().is_err() {
+        return false;
+    }
+    // Kurulu kopya yanit verene kadar pencere acik kalir; arada bos ekran olmaz.
+    if p.is_some() {
+        let t = Instant::now();
+        while t.elapsed() < Duration::from_secs(12) && !crate::any_instance_running() {
+            std::thread::sleep(Duration::from_millis(150));
+        }
+        report(100, "i_starting");
+        std::thread::sleep(Duration::from_millis(900));
+    }
+    true
 }
 
 /// Kurulu kopyanin her acilistaki bakimi.

@@ -80,5 +80,8 @@
   "p_exists": "sudah ada",
   "p_error": "galat",
   "p_hint": "Biarkan halaman ini tetap terbuka sampai transfer selesai.",
-  "p_tip": "Tips: gunakan Bagikan → Tambah ke Layar Utama agar lain kali bisa dibuka dengan satu ketukan."
+  "p_tip": "Tips: gunakan Bagikan → Tambah ke Layar Utama agar lain kali bisa dibuka dengan satu ketukan.",
+  "i_installing": "Menginstal…",
+  "i_shortcuts": "Membuat pintasan…",
+  "i_starting": "Memulai…"
 }

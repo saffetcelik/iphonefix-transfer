@@ -80,5 +80,8 @@
   "p_exists": "finns",
   "p_error": "fel",
   "p_hint": "Låt den här sidan vara öppen tills överföringen är klar.",
-  "p_tip": "Tips: använd Dela → Lägg till på hemskärmen för åtkomst med ett tryck nästa gång."
+  "p_tip": "Tips: använd Dela → Lägg till på hemskärmen för åtkomst med ett tryck nästa gång.",
+  "i_installing": "Installerar…",
+  "i_shortcuts": "Skapar genvägar…",
+  "i_starting": "Startar…"
 }

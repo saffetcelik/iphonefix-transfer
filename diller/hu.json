@@ -80,5 +80,8 @@
   "p_exists": "létezik",
   "p_error": "hiba",
   "p_hint": "Tartsa nyitva ezt az oldalt az átvitel végéig.",
-  "p_tip": "Tipp: a Megosztás → Hozzáadás a főképernyőhöz funkcióval legközelebb egy koppintással megnyithatja."
+  "p_tip": "Tipp: a Megosztás → Hozzáadás a főképernyőhöz funkcióval legközelebb egy koppintással megnyithatja.",
+  "i_installing": "Telepítés…",
+  "i_shortcuts": "Parancsikonok létrehozása…",
+  "i_starting": "Indítás…"
 }

@@ -80,5 +80,8 @@
   "p_exists": "existuje",
   "p_error": "chyba",
   "p_hint": "Nechte tuto stránku otevřenou, dokud přenos neskončí.",
-  "p_tip": "Tip: Příště použijte Sdílet → Přidat na plochu pro přístup jedním klepnutím."
+  "p_tip": "Tip: Příště použijte Sdílet → Přidat na plochu pro přístup jedním klepnutím.",
+  "i_installing": "Instalace…",
+  "i_shortcuts": "Vytváření zástupců…",
+  "i_starting": "Spouštění…"
 }

@@ -22,6 +22,7 @@ mod icon;
 mod install;
 mod lang;
 mod reg;
+mod setup;
 mod stamp;
 mod update;
 mod win;
@@ -147,6 +148,12 @@ fn port_range(base: u16) -> std::ops::Range<u16> {
     base..base.saturating_add(10)
 }
 
+/// Bu program şu an çalışıyor mu (kurulum penceresi bunu bekler)?
+pub fn any_instance_running() -> bool {
+    let base = cfg::load().port;
+    port_range(base).any(is_our_instance)
+}
+
 /// Çalışan kopyayı (varsa) kapatır ve portu bırakmasını bekler. Kurulum, çalışan kopyanın
 /// üzerine yazmadan önce çağırır.
 pub fn quit_existing() {
@@ -178,7 +185,7 @@ fn open_panel(port: u16) {
     for exe in candidates.iter().filter(|p| p.exists()) {
         let ok = Command::new(exe)
             .arg(format!("--app={url}"))
-            .arg("--window-size=980,760")
+            .arg("--window-size=1040,700")
             .spawn()
             .is_ok();
         if ok {
@@ -630,7 +637,7 @@ fn upload(req: &mut Request, app: &App) -> Resp {
     json_resp(200, json!({ "durum": "kaydedildi", "ad": fname, "boyut": size }))
 }
 
-const ICON_SVG: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#g)"/><path d="M44 20h12v26h13L50 65 31 46h13z" fill="#fff"/><path d="M24 58h8v14h36V58h8v22H24z" fill="#fff"/></svg>"##;
+const ICON_SVG: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="20" fill="#1a73c9"/><path d="M44 20h12v26h13L50 65 31 46h13z" fill="#fff"/><path d="M24 58h8v14h36V58h8v22H24z" fill="#fff"/></svg>"##;
 
 // ---------------------------------------------------------------- main
 

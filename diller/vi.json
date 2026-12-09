@@ -80,5 +80,8 @@
   "p_exists": "đã có",
   "p_error": "lỗi",
   "p_hint": "Hãy giữ trang này mở cho đến khi truyền xong.",
-  "p_tip": "Mẹo: dùng Chia sẻ → Thêm vào Màn hình chính để lần sau mở chỉ với một chạm."
+  "p_tip": "Mẹo: dùng Chia sẻ → Thêm vào Màn hình chính để lần sau mở chỉ với một chạm.",
+  "i_installing": "Đang cài đặt…",
+  "i_shortcuts": "Đang tạo lối tắt…",
+  "i_starting": "Đang khởi động…"
 }

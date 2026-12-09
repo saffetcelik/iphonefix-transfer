@@ -80,5 +80,8 @@
   "p_exists": "bestaat al",
   "p_error": "fout",
   "p_hint": "Houd deze pagina geopend tot de overdracht klaar is.",
-  "p_tip": "Tip: gebruik Deel → Zet op beginscherm om volgende keer met één tik te openen."
+  "p_tip": "Tip: gebruik Deel → Zet op beginscherm om volgende keer met één tik te openen.",
+  "i_installing": "Installeren…",
+  "i_shortcuts": "Snelkoppelingen maken…",
+  "i_starting": "Starten…"
 }

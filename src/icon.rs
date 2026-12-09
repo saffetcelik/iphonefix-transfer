@@ -1,4 +1,4 @@
-//! Program simgesi: kod ile cizilir (maviden mora gecisli yuvarlak kare uzerinde beyaz indirme oku), boylece
+//! Program simgesi: kod ile cizilir (mavi yuvarlak kare uzerinde beyaz indirme oku), boylece
 //! derlemede kaynak derleyicisine gerek kalmaz. Kisayol ve exe ayni cizimi kullanir.
 
 /// `n` x `n` RGBA goruntu (ustten alta).
@@ -51,9 +51,8 @@ fn pixel(u: f32, v: f32) -> Option<[f32; 3]> {
     if stem || head || tray {
         return Some(white);
     }
-    // Maviden mora kosegen gecis.
-    let t = (u + v) / 2.0;
-    Some([37.0 + 87.0 * t, 99.0 - 41.0 * t, 235.0 + 2.0 * t])
+    // Ustten alta hafif koyulasan kurumsal mavi.
+    Some([26.0 - 6.0 * v, 115.0 - 20.0 * v, 201.0 - 24.0 * v])
 }
 
 /// Birden cok boyut iceren .ico dosyasi (32 bit BMP girdileri).

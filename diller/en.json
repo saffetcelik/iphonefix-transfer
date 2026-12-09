@@ -80,5 +80,8 @@
   "p_exists": "exists",
   "p_error": "error",
   "p_hint": "Keep this page open until the transfer finishes.",
-  "p_tip": "Tip: use Share → Add to Home Screen for one-tap access next time."
+  "p_tip": "Tip: use Share → Add to Home Screen for one-tap access next time.",
+  "i_installing": "Installing…",
+  "i_shortcuts": "Creating shortcuts…",
+  "i_starting": "Starting…"
 }

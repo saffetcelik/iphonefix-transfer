@@ -80,5 +80,8 @@
   "p_exists": "wujud",
   "p_error": "ralat",
   "p_hint": "Biarkan halaman ini terbuka sehingga pemindahan selesai.",
-  "p_tip": "Petua: gunakan Kongsi → Tambah ke Skrin Utama untuk akses satu ketikan pada masa akan datang."
+  "p_tip": "Petua: gunakan Kongsi → Tambah ke Skrin Utama untuk akses satu ketikan pada masa akan datang.",
+  "i_installing": "Memasang…",
+  "i_shortcuts": "Mencipta pintasan…",
+  "i_starting": "Memulakan…"
 }

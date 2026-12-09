@@ -80,5 +80,8 @@
   "p_exists": "já existe",
   "p_error": "erro",
   "p_hint": "Mantenha esta página aberta até a transferência terminar.",
-  "p_tip": "Dica: use Compartilhar → Adicionar à Tela de Início para abrir com um toque da próxima vez."
+  "p_tip": "Dica: use Compartilhar → Adicionar à Tela de Início para abrir com um toque da próxima vez.",
+  "i_installing": "Instalando…",
+  "i_shortcuts": "Criando atalhos…",
+  "i_starting": "Iniciando…"
 }

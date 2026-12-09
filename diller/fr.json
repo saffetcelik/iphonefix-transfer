@@ -80,5 +80,8 @@
   "p_exists": "existe",
   "p_error": "erreur",
   "p_hint": "Gardez cette page ouverte jusqu’à la fin du transfert.",
-  "p_tip": "Astuce : utilisez Partager → Sur l’écran d’accueil pour l’ouvrir en un geste la prochaine fois."
+  "p_tip": "Astuce : utilisez Partager → Sur l’écran d’accueil pour l’ouvrir en un geste la prochaine fois.",
+  "i_installing": "Installation…",
+  "i_shortcuts": "Création des raccourcis…",
+  "i_starting": "Démarrage…"
 }
