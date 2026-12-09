@@ -182,10 +182,15 @@ fn open_panel(port: u16) {
         candidates.push(base.join(r"Google\Chrome\Application\chrome.exe"));
         candidates.push(base.join(r"BraveSoftware\Brave-Browser\Application\brave.exe"));
     }
+    // Pencere ekranın ortasında açılır.
+    let (w, h) = (1040, 700);
+    let (sw, sh) = win::screen_size();
+    let (x, y) = (((sw - w) / 2).max(0), ((sh - h) / 2 - 20).max(0));
     for exe in candidates.iter().filter(|p| p.exists()) {
         let ok = Command::new(exe)
             .arg(format!("--app={url}"))
-            .arg("--window-size=1040,700")
+            .arg(format!("--window-size={w},{h}"))
+            .arg(format!("--window-position={x},{y}"))
             .spawn()
             .is_ok();
         if ok {

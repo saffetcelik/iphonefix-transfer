@@ -20,6 +20,7 @@ extern "system" {
 extern "system" {
     fn MessageBoxW(hwnd: Handle, text: *const u16, caption: *const u16, kind: u32) -> i32;
     fn GetForegroundWindow() -> Handle;
+    fn GetSystemMetrics(i: i32) -> i32;
 }
 #[link(name = "shell32")]
 extern "system" {
@@ -183,4 +184,9 @@ pub fn pick_folder(title: &str) -> Option<PathBuf> {
     .join()
     .ok()
     .flatten()
+}
+
+/// Birincil ekranın boyutu (genişlik, yükseklik).
+pub fn screen_size() -> (i32, i32) {
+    unsafe { (GetSystemMetrics(0), GetSystemMetrics(1)) }
 }
