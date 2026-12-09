@@ -84,5 +84,8 @@
   "i_installing": "Kuruluyor…",
   "i_shortcuts": "Kısayollar oluşturuluyor…",
   "i_starting": "Başlatılıyor…",
-  "show_in_folder": "Klasörde göster"
+  "show_in_folder": "Klasörde göster",
+  "p_retry": "Başarısız olanları yeniden dene",
+  "p_swipe": "İpucu: fotoğraf seçicide parmağınızı fotoğrafların üzerinde kaydırarak çok sayıda öğeyi birden seçebilirsiniz.",
+  "p_alldone": "Tüm dosyalar aktarıldı"
 }

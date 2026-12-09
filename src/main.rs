@@ -45,7 +45,11 @@ pub const APP_NAME: &str = "IphoneFix Transfer";
 const APP_ID: &str = "iphonefix-transfer";
 const PHONE_PAGE: &str = include_str!("web/phone.html");
 const PANEL_PAGE: &str = include_str!("web/panel.html");
-const WORKERS: usize = 8;
+/// İstekleri işleyen iş parçacığı sayısı (telefon aynı anda birkaç dosya gönderir ve sorgular).
+const WORKERS: usize = 16;
+/// Dosyanın son adına taşınması tek tek yapılır: aynı adlı iki dosya aynı anda biterse biri
+/// diğerinin üzerine yazmasın.
+static FINALIZE: Mutex<()> = Mutex::new(());
 /// Panel penceresi kapandıktan sonra programın kapanması için bekleme.
 const CLOSE_GRACE: Duration = Duration::from_secs(4);
 /// Telefon bu süre içinde yoklama göndermediyse "bağlı değil" sayılır.
@@ -368,6 +372,27 @@ fn handle(mut req: Request, app: &App) {
             touch_phone(app, peer, loopback);
             ok()
         }
+        // Telefon her dosyayı göndermeden önce sorar: aynı ad ve boyutta dosya bugünün
+        // klasöründe varsa hiç gönderilmez (yarıda kalan toplu aktarım hızla tamamlanır).
+        (Method::Get, "/exists") if token_ok => {
+            touch_phone(app, peer, loopback);
+            let name = safe_name(&q("name").unwrap_or_default());
+            let size = q("size").and_then(|s| s.parse::<u64>().ok());
+            let mut st = app.state.lock().unwrap();
+            let path = st.cfg.target().join(win::today()).join(&name);
+            let found = !name.is_empty()
+                && size.is_some_and(|s| s > 0 && fs::metadata(&path).is_ok_and(|m| m.is_file() && m.len() == s));
+            if found {
+                st.files.push(Entry {
+                    name,
+                    path,
+                    size: size.unwrap_or(0),
+                    time: win::clock(),
+                    skipped: true,
+                });
+            }
+            json_resp(200, json!({ "var": found }))
+        }
         (Method::Post, "/upload") if token_ok => upload(&mut req, app),
         (Method::Post, "/upload") => json_resp(403, json!({ "hata": "anahtar" })),
 
@@ -614,6 +639,7 @@ fn upload(req: &mut Request, app: &App) -> Resp {
         });
     };
 
+    let finalize = FINALIZE.lock().unwrap();
     let dest = match unique_path(&dir, &name, size) {
         Ok(d) => d,
         Err(existing) => {
@@ -626,6 +652,8 @@ fn upload(req: &mut Request, app: &App) -> Resp {
         let _ = fs::remove_file(&tmp);
         return fail(&e);
     }
+
+    drop(finalize);
 
     // Telefonun bildirdiği tarih gerçekçiyse dosya tarihini ona ayarla.
     if let Some(ms) = modified.filter(|&m| m > 0) {
@@ -647,6 +675,17 @@ fn upload(req: &mut Request, app: &App) -> Resp {
 }
 
 const ICON_SVG: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="20" fill="#1a73c9"/><path d="M44 20h12v26h13L50 65 31 46h13z" fill="#fff"/><path d="M24 58h8v14h36V58h8v22H24z" fill="#fff"/></svg>"##;
+
+/// Önceki oturumlarda yarıda kalmış aktarımların geçici dosyalarını siler.
+fn clean_partials(target: &Path) {
+    for day in fs::read_dir(target).into_iter().flatten().flatten() {
+        for f in fs::read_dir(day.path()).into_iter().flatten().flatten() {
+            if f.file_name().to_string_lossy().starts_with(".yukleniyor_") {
+                let _ = fs::remove_file(f.path());
+            }
+        }
+    }
+}
 
 // ---------------------------------------------------------------- main
 
@@ -694,6 +733,7 @@ fn main() {
     if let Err(e) = fs::create_dir_all(cfg.target()) {
         fatal(&format!("{}\n\n{e}", cfg.target().display()));
     }
+    clean_partials(&cfg.target());
 
     // Port: ayarlanan port doluysa ve orada bu program çalışıyorsa sadece paneli aç;
     // başka bir program tutuyorsa sıradaki boş portu kullan.

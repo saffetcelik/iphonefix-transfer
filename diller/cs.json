@@ -84,5 +84,8 @@
   "i_installing": "Instalace…",
   "i_shortcuts": "Vytváření zástupců…",
   "i_starting": "Spouštění…",
-  "show_in_folder": "Zobrazit ve složce"
+  "show_in_folder": "Zobrazit ve složce",
+  "p_retry": "Zkusit neúspěšné znovu",
+  "p_swipe": "Tip: ve výběru fotek přejeďte prstem přes fotky a vyberete jich mnoho najednou.",
+  "p_alldone": "Všechny soubory přeneseny"
 }

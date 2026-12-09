@@ -84,5 +84,8 @@
   "i_installing": "Installerar…",
   "i_shortcuts": "Skapar genvägar…",
   "i_starting": "Startar…",
-  "show_in_folder": "Visa i mapp"
+  "show_in_folder": "Visa i mapp",
+  "p_retry": "Försök igen med misslyckade",
+  "p_swipe": "Tips: dra fingret över bilderna i bildväljaren för att markera många på en gång.",
+  "p_alldone": "Alla filer har överförts"
 }

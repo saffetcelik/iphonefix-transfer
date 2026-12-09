@@ -84,5 +84,8 @@
   "i_installing": "Memasang…",
   "i_shortcuts": "Mencipta pintasan…",
   "i_starting": "Memulakan…",
-  "show_in_folder": "Tunjukkan dalam folder"
+  "show_in_folder": "Tunjukkan dalam folder",
+  "p_retry": "Cuba semula yang gagal",
+  "p_swipe": "Petua: dalam pemilih foto, luncurkan jari anda merentasi foto untuk memilih banyak sekali gus.",
+  "p_alldone": "Semua fail telah dipindahkan"
 }

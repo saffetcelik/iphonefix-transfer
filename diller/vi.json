@@ -84,5 +84,8 @@
   "i_installing": "Đang cài đặt…",
   "i_shortcuts": "Đang tạo lối tắt…",
   "i_starting": "Đang khởi động…",
-  "show_in_folder": "Hiện trong thư mục"
+  "show_in_folder": "Hiện trong thư mục",
+  "p_retry": "Thử lại các tệp lỗi",
+  "p_swipe": "Mẹo: trong trình chọn ảnh, hãy vuốt ngón tay qua các ảnh để chọn nhiều ảnh cùng lúc.",
+  "p_alldone": "Đã chuyển tất cả tệp"
 }

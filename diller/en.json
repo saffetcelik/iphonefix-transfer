@@ -84,5 +84,8 @@
   "i_installing": "Installing…",
   "i_shortcuts": "Creating shortcuts…",
   "i_starting": "Starting…",
-  "show_in_folder": "Show in folder"
+  "show_in_folder": "Show in folder",
+  "p_retry": "Retry failed files",
+  "p_swipe": "Tip: in the photo picker, slide your finger across the photos to select many at once.",
+  "p_alldone": "All files transferred"
 }

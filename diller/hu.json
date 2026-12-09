@@ -84,5 +84,8 @@
   "i_installing": "Telepítés…",
   "i_shortcuts": "Parancsikonok létrehozása…",
   "i_starting": "Indítás…",
-  "show_in_folder": "Megjelenítés mappában"
+  "show_in_folder": "Megjelenítés mappában",
+  "p_retry": "Sikertelenek újrapróbálása",
+  "p_swipe": "Tipp: a fotóválasztóban húzza végig az ujját a fotókon, hogy egyszerre sokat jelöljön ki.",
+  "p_alldone": "Minden fájl átküldve"
 }

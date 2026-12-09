@@ -84,5 +84,8 @@
   "i_installing": "Instalowanie…",
   "i_shortcuts": "Tworzenie skrótów…",
   "i_starting": "Uruchamianie…",
-  "show_in_folder": "Pokaż w folderze"
+  "show_in_folder": "Pokaż w folderze",
+  "p_retry": "Ponów nieudane",
+  "p_swipe": "Wskazówka: w oknie wyboru zdjęć przesuń palcem po zdjęciach, aby zaznaczyć wiele naraz.",
+  "p_alldone": "Wszystkie pliki przesłane"
 }

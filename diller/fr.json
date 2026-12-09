@@ -84,5 +84,8 @@
   "i_installing": "Installation…",
   "i_shortcuts": "Création des raccourcis…",
   "i_starting": "Démarrage…",
-  "show_in_folder": "Afficher dans le dossier"
+  "show_in_folder": "Afficher dans le dossier",
+  "p_retry": "Réessayer les échecs",
+  "p_swipe": "Astuce : dans le sélecteur de photos, faites glisser votre doigt sur les photos pour en sélectionner plusieurs d’un coup.",
+  "p_alldone": "Tous les fichiers ont été transférés"
 }

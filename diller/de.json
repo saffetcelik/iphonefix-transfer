@@ -84,5 +84,8 @@
   "i_installing": "Wird installiert…",
   "i_shortcuts": "Verknüpfungen werden erstellt…",
   "i_starting": "Wird gestartet…",
-  "show_in_folder": "Im Ordner anzeigen"
+  "show_in_folder": "Im Ordner anzeigen",
+  "p_retry": "Fehlgeschlagene wiederholen",
+  "p_swipe": "Tipp: Streichen Sie in der Fotoauswahl mit dem Finger über die Fotos, um viele auf einmal auszuwählen.",
+  "p_alldone": "Alle Dateien übertragen"
 }

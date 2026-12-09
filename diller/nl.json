@@ -84,5 +84,8 @@
   "i_installing": "Installeren…",
   "i_shortcuts": "Snelkoppelingen maken…",
   "i_starting": "Starten…",
-  "show_in_folder": "In map weergeven"
+  "show_in_folder": "In map weergeven",
+  "p_retry": "Mislukte opnieuw proberen",
+  "p_swipe": "Tip: veeg in de fotokiezer met je vinger over de foto's om er veel tegelijk te selecteren.",
+  "p_alldone": "Alle bestanden overgezet"
 }

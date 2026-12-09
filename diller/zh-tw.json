@@ -84,5 +84,8 @@
   "i_installing": "正在安裝…",
   "i_shortcuts": "正在建立捷徑…",
   "i_starting": "正在啟動…",
-  "show_in_folder": "在資料夾中顯示"
+  "show_in_folder": "在資料夾中顯示",
+  "p_retry": "重試失敗的檔案",
+  "p_swipe": "提示：在照片選擇器中，用手指滑過照片即可一次選取多張。",
+  "p_alldone": "所有檔案已傳輸"
 }

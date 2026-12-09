@@ -21,6 +21,9 @@ every file, the list of received files and a button to open the folder.
 - **Nothing to install on the phone.** The page opens in Safari. Android browsers work too.
 - **Stays on your network.** Files go directly from the phone to the PC. Nothing is uploaded to a server.
 - **Large videos.** Files are written to disk as they arrive, not held in memory.
+- **Hundreds or thousands of files at once.** The phone sends a few files at a time, retries on its own
+  after an error or a dropped connection, keeps the screen awake and skips files the PC already has, so an
+  interrupted batch continues where it stopped.
 - **No duplicates.** A file sent twice is skipped the second time.
 - **30 languages**, chosen automatically from the Windows language (the phone page follows the phone's
   language): العربية, বাংলা, Čeština, Deutsch, Ελληνικά, English, Español, فارسی, Français, עברית, हिन्दी,
@@ -98,6 +101,9 @@ gelen dosyaların listesi ve klasörü açma düğmesi.
 - **Telefona kurulum yok.** Sayfa Safari'de açılır. Android tarayıcıları da çalışır.
 - **Ağınızdan çıkmaz.** Dosyalar telefondan doğrudan bilgisayara gider; hiçbir sunucuya yüklenmez.
 - **Büyük videolar.** Dosyalar geldikçe diske yazılır, bellekte tutulmaz.
+- **Yüzlerce, binlerce dosya birden.** Telefon dosyaları birkaçar birkaçar gönderir, hata ya da bağlantı
+  kopmasında kendiliğinden yeniden dener, ekranı açık tutar ve bilgisayarda zaten olan dosyaları atlar;
+  yarıda kalan toplu aktarım kaldığı yerden sürer.
 - **Tekrar yok.** İki kez gönderilen dosya ikinci seferde atlanır.
 - **30 dil**, Windows diline göre otomatik (telefon sayfası telefonun dilini izler).
 - **Açık ve koyu tema.**

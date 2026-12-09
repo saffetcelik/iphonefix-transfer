@@ -84,5 +84,8 @@
   "i_installing": "설치 중…",
   "i_shortcuts": "바로 가기 만드는 중…",
   "i_starting": "시작하는 중…",
-  "show_in_folder": "폴더에서 보기"
+  "show_in_folder": "폴더에서 보기",
+  "p_retry": "실패한 파일 다시 시도",
+  "p_swipe": "팁: 사진 선택 화면에서 사진 위로 손가락을 밀면 여러 장을 한 번에 선택할 수 있습니다.",
+  "p_alldone": "모든 파일을 전송했습니다"
 }

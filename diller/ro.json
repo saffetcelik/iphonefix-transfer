@@ -84,5 +84,8 @@
   "i_installing": "Se instalează…",
   "i_shortcuts": "Se creează comenzile rapide…",
   "i_starting": "Se pornește…",
-  "show_in_folder": "Afișează în dosar"
+  "show_in_folder": "Afișează în dosar",
+  "p_retry": "Reîncearcă fișierele eșuate",
+  "p_swipe": "Sfat: în selectorul de fotografii, glisează degetul peste fotografii pentru a selecta mai multe deodată.",
+  "p_alldone": "Toate fișierele au fost transferate"
 }

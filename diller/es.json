@@ -84,5 +84,8 @@
   "i_installing": "Instalando…",
   "i_shortcuts": "Creando accesos directos…",
   "i_starting": "Iniciando…",
-  "show_in_folder": "Mostrar en carpeta"
+  "show_in_folder": "Mostrar en carpeta",
+  "p_retry": "Reintentar los fallidos",
+  "p_swipe": "Consejo: en el selector de fotos, desliza el dedo sobre las fotos para seleccionar muchas a la vez.",
+  "p_alldone": "Todos los archivos transferidos"
 }

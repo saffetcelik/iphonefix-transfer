@@ -84,5 +84,8 @@
   "i_installing": "Installazione…",
   "i_shortcuts": "Creazione dei collegamenti…",
   "i_starting": "Avvio…",
-  "show_in_folder": "Mostra nella cartella"
+  "show_in_folder": "Mostra nella cartella",
+  "p_retry": "Riprova i file non riusciti",
+  "p_swipe": "Suggerimento: nel selettore foto, fai scorrere il dito sulle foto per selezionarne molte insieme.",
+  "p_alldone": "Tutti i file trasferiti"
 }
