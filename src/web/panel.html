@@ -53,6 +53,9 @@ main{flex:1;min-width:0;overflow:auto;padding:18px 22px;display:flex;flex-direct
 .muted{color:var(--muted)}
 .note{padding:10px 14px;font-size:13px;color:var(--warn);border:1px solid var(--line);border-inline-start:3px solid var(--warn);border-radius:3px;background:var(--panel)}
 
+.note.info{color:var(--text);border-inline-start-color:var(--accent);display:flex;align-items:center;gap:10px}
+.spin{width:16px;height:16px;flex:none;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 /* bağlantı ekranı */
 .connect{margin:auto;display:flex;gap:28px;padding:26px;align-items:center;max-width:760px;width:100%}
 .qrbox{background:#fff;border:1px solid #c9ced6;padding:8px;width:248px;height:248px;flex:none}
@@ -173,6 +176,7 @@ body.pre main:after{content:"";margin-bottom:auto}
       </div>
     </section>
     <div class="note" id="fwNote" hidden data-t="fw_hint"></div>
+    <div class="note info" id="prepNote" hidden><i class="spin"></i><span data-t="p_preparing"></span></div>
 
     <!-- 2: telefon bağlandı → aktarım araçları -->
     <div id="tools" hidden style="display:contents">
@@ -299,7 +303,7 @@ function render(){
   document.body.classList.toggle('pre',!s.telefon);$('connect').hidden=s.telefon;$('tools').hidden=!s.telefon;
   $('qrmini').hidden=!showQr;$('toggleQr').textContent=t(showQr?'hide_qr':'show_qr');
   if(s.portNotu){$('portNote').hidden=false;$('portNote').textContent=t('port_note',s.portNotu[0],s.portNotu[1])}
-  $('fwNote').hidden=Date.now()-started<25000;
+  $('fwNote').hidden=s.telefon||Date.now()-started<25000;$('prepNote').hidden=!s.hazirlik||s.aktif>0;
   $('adet').textContent=s.adet;$('toplam').textContent=mb(s.toplam);$('aktif').textContent=s.aktif;
   // liste
   const key=s.dosyalar.length+'|'+s.suren.map(r=>r.id+':'+r.alinan).join();

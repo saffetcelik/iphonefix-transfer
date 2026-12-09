@@ -82,6 +82,8 @@ struct State {
     files: Vec<Entry>,
     /// Bu oturumda bağlanan telefonun adresi ve son görülme anı.
     phone: Option<(String, Instant)>,
+    /// Telefonda seçim yapılıyor / seçilenler hazırlanıyor (son bildirim anı).
+    preparing: Option<Instant>,
     bye: Option<Instant>,
     last_poll: Instant,
     last_upload: Instant,
@@ -370,6 +372,11 @@ fn handle(mut req: Request, app: &App) {
         ),
         (Method::Get, "/hb") if token_ok => {
             touch_phone(app, peer, loopback);
+            match q("prep").as_deref() {
+                Some("1") => app.state.lock().unwrap().preparing = Some(Instant::now()),
+                Some(_) => app.state.lock().unwrap().preparing = None,
+                None => {}
+            }
             ok()
         }
         // Telefon her dosyayı göndermeden önce sorar: aynı ad ve boyutta dosya bugünün
@@ -520,6 +527,7 @@ fn state_json(app: &App) -> serde_json::Value {
         "portNotu": app.port_note.map(|(a, b)| json!([a, b])),
         // Bu oturumda bir telefon bağlandı mı, şu an bağlı mı?
         "telefon": st.phone.is_some(),
+        "hazirlik": st.preparing.is_some_and(|t| t.elapsed() < Duration::from_secs(900)),
         "bagli": st.phone.as_ref().is_some_and(|(_, t)| t.elapsed() < PHONE_ALIVE),
         "aktif": app.active_uploads.load(Ordering::Relaxed),
         "adet": count,
@@ -558,6 +566,7 @@ fn upload(req: &mut Request, app: &App) -> Resp {
     let _guard = ActiveGuard(app, run_id);
     let peer = req.remote_addr().map(|a| a.ip());
     touch_phone(app, peer, peer.is_some_and(|ip| ip.is_loopback()));
+    app.state.lock().unwrap().preparing = None;
 
     let expected = req.body_length().map(|n| n as u64);
     let raw_name = header(req, "X-Filename")
@@ -771,6 +780,7 @@ fn main() {
             running: Vec::new(),
             files: Vec::new(),
             phone: None,
+            preparing: None,
             bye: None,
             last_poll: now,
             last_upload: now,

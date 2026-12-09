@@ -26,6 +26,10 @@
  .msg.warn{border-inline-start-color:var(--err)}
  .spin{width:16px;height:16px;flex:none;border:2px solid var(--line);border-top-color:var(--a);border-radius:50%;animation:sp 1s linear infinite}
  @keyframes sp{to{transform:rotate(360deg)}}
+ #prep{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+ #prep .box{position:relative;width:100%;max-width:340px;padding:34px 22px 26px;border-radius:10px;text-align:center;font-size:16px;line-height:1.4;background:Canvas;color:CanvasText;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:18px}
+ #prep .spin{width:44px;height:44px;border-width:4px}
+ #prepClose{position:absolute;top:4px;inset-inline-end:4px;width:40px;height:40px;padding:0;background:none;color:var(--muted);font-size:24px;font-weight:400}
  input{display:none}
  .hint{font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0}
  #total{margin-top:22px;padding:14px;border:1px solid var(--line);border-radius:6px}
@@ -54,7 +58,7 @@
 <input id="fp" type="file" multiple accept="image/*">
 <input id="fv" type="file" multiple accept="video/*">
 <input id="ff" type="file" multiple>
-<div class="msg" id="prep" hidden><i class="spin"></i><span data-t="p_preparing"></span></div>
+<div id="prep" hidden><div class="box"><button id="prepClose" aria-label="×">×</button><i class="spin"></i><span data-t="p_preparing"></span></div></div>
 <div class="msg warn" id="none" hidden data-t="p_none"></div>
 <p class="hint" id="hint"></p>
 <p class="hint" data-t="p_batch"></p>
@@ -89,7 +93,7 @@ function pick(all){const have=Object.keys(all);
 const queue=[];           // bekleyenler
 const failed=[];          // denemeleri tükenenler
 const doneRows=[];        // ekranda tutulan son tamamlananlar
-let total=0,done=0,active=0,alive=true;
+let total=0,done=0,active=0,alive=true,picking=false;
 let bytesTotal=0,bytesDone=0;        // tamamlananların baytı
 const live=new Map();                // süren aktarımlar: item -> gönderilen bayt
 let speedAt=Date.now(),speedBytes=0,speed=0;
@@ -112,7 +116,7 @@ function conn(){const c=$('conn');c.classList.toggle('lost',!alive);$('connText'
 fetch('/i18n.json').then(r=>r.json()).then(all=>{const c=pick(all);EN=all.en;L=all[c]||EN;
  document.documentElement.lang=c;document.documentElement.dir=RTL.includes(c)?'rtl':'ltr';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));upd();conn()});
-async function hb(){try{alive=(await fetch('/hb?'+TQ,{cache:'no-store'})).ok}catch(e){alive=false}conn()}
+async function hb(){try{alive=(await fetch('/hb?'+TQ+(picking?'&prep=1':''),{cache:'no-store'})).ok}catch(e){alive=false}conn()}
 hb();setInterval(hb,4000);
 
 // Aktarım sürerken ekran kapanmasın.
@@ -175,19 +179,25 @@ async function work(){
   upd();
 }
 function pump(){while(active<PARALLEL&&queue.length>active)work();upd()}
-// Seçici kapandıktan sonra iPhone seçilenleri hazırlar (kopyalar, videoları dönüştürür); bu sırada
-// sayfaya hiçbir şey gelmez. O bekleme görünür kılınır; hiç öğe gelmezse de söylenir.
-let picking=null,prepTimer=0;
-const prep=on=>{$('prep').hidden=!on;clearTimeout(prepTimer);if(on)prepTimer=setTimeout(()=>prep(false),600000)};
+// Seçicide "Ekle"ye basıldıktan sonra iPhone seçilenleri hazırlar (kopyalar, videoları dönüştürür);
+// bu sırada sayfaya hiçbir şey gelmez. Sayfa tepkisiz görünmesin diye yükleniyor ekranı düğmeye
+// basıldığı anda açılır: seçici kapandığında zaten ekrandadır. Seçim gelince ya da vazgeçilince
+// kapanır; iptal olayını bildirmeyen eski iOS sürümleri için kapatma düğmesi vardır.
+let prepTimer=0;
+function prep(on){
+  picking=on;$('prep').hidden=!on;clearTimeout(prepTimer);
+  if(on)prepTimer=setTimeout(()=>prep(false),900000);
+  // Bilgisayardaki panel de "hazırlanıyor" göstersin.
+  fetch('/hb?'+TQ+'&prep='+(on?1:0),{cache:'no-store'}).catch(()=>{});
+}
+$('prepClose').onclick=()=>prep(false);
 for(const id of ['fp','fv','ff']){const inp=$(id);
-  inp.addEventListener('click',()=>{picking=inp;$('none').hidden=true});
-  inp.addEventListener('cancel',()=>{picking=null;prep(false)});
-  inp.addEventListener('change',()=>{const files=[...inp.files];inp.value='';picking=null;prep(false);
+  inp.addEventListener('click',()=>{$('none').hidden=true;prep(true)});
+  inp.addEventListener('cancel',()=>prep(false));
+  inp.addEventListener('change',()=>{const files=[...inp.files];inp.value='';prep(false);
     if(!files.length){$('none').hidden=false;return}
     for(const file of files){queue.push({file,tries:0,row:null});bytesTotal+=file.size}
-    total+=files.length;pump()})}
-// Seçici kapanıp sayfa yeniden öne gelince, seçim henüz ulaşmadıysa "hazırlanıyor" gösterilir.
-addEventListener('focus',()=>{if(picking)prep(true)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&picking)prep(true)});
+    total+=files.length;pump();
+    $('total').scrollIntoView({behavior:'smooth',block:'start'})})}
 $('retry').onclick=()=>{for(const it of failed.splice(0)){if(it.row){it.row.remove();it.row=null}queue.push(it)}pump()};
 </script></body></html>
